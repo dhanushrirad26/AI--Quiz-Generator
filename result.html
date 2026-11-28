@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - QuizGenius AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">🧠 QuizGenius <span>AI</span></div>
+    <span class="nav-tag">YOUR PERFORMANCE</span>
+</header>
+
+<main class="quiz-container">
+
+    <section class="result-banner">
+
+        <span class="tag">🏆 QUIZ COMPLETED</span>
+
+        <h1>{{ result.performance }}</h1>
+
+        <p>You have completed your {{ result.topic }} quiz.</p>
+
+        <div class="score-circle">
+            <strong>{{ result.percentage }}%</strong>
+            <span>YOUR SCORE</span>
+        </div>
+
+        <div class="score-details">
+
+            <div class="score-box">
+                <h2>{{ result.score }}</h2>
+                <p>Correct Answers</p>
+            </div>
+
+            <div class="score-box">
+                <h2>{{ result.total - result.score }}</h2>
+                <p>Incorrect Answers</p>
+            </div>
+
+            <div class="score-box">
+                <h2>{{ result.total }}</h2>
+                <p>Total Questions</p>
+            </div>
+
+        </div>
+
+        <div class="result-actions">
+
+            <a href="/restart" class="generate-btn">
+                Take Another Quiz →
+            </a>
+
+            <a href="/download" class="download-btn">
+                ↓ Download Results
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="review-section">
+
+        <div class="section-heading">
+            <span class="tag">LEARN FROM YOUR ANSWERS</span>
+            <h2>Answer <span>Review</span></h2>
+            <p>Understand the correct answers and improve your knowledge.</p>
+        </div>
+
+        {% for item in result.answers %}
+
+        <div class="review-card">
+
+            <h3>Question {{ loop.index }}</h3>
+
+            <p class="review-question">
+                {{ item.question }}
+            </p>
+
+            {% for letter in ['A', 'B', 'C', 'D'] %}
+
+            <div class="review-option
+                {% if letter == item.correct %}correct{% endif %}
+                {% if letter == item.selected and not item.is_correct %}incorrect{% endif %}
+            ">
+
+                <span>{{ letter }}. {{ item.options[letter] }}</span>
+
+                {% if letter == item.correct %}
+                    <strong>✓ Correct Answer</strong>
+                {% elif letter == item.selected %}
+                    <strong>✕ Your Answer</strong>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+            <div class="explanation-box">
+                <strong>💡 Explanation</strong>
+                <p>{{ item.explanation }}</p>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<footer>
+    <p>QuizGenius AI | Keep Learning. Keep Growing.</p>
+</footer>
+
+</body>
+</html>

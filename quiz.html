@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Quiz | QuizGenius AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">✦ QuizGenius <span>AI</span></div>
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+</header>
+
+<main class="quiz-container">
+
+    <h1>{{ quiz.topic }} Quiz</h1>
+    <p>Answer all the questions and submit your quiz.</p>
+
+    <form action="/submit" method="POST">
+
+        {% for q in quiz.questions %}
+        {% set q_index = loop.index0 %}
+
+        <div class="feature-card">
+            <h3>Question {{ loop.index }}</h3>
+            <p>{{ q.question }}</p>
+
+            {% for key, option in q.options.items() %}
+            <label>
+                <input
+                    type="radio"
+                    name="answer_{{ q_index }}"
+                    value="{{ key }}"
+                    required
+                >
+                {{ key }}. {{ option }}
+            </label>
+            <br>
+            {% endfor %}
+        </div>
+
+        {% endfor %}
+
+        <button type="submit" class="generate-btn">
+            Submit Quiz
+        </button>
+
+    </form>
+
+</main>
+
+</body>
+</html>

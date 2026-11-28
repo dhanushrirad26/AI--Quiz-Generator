@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizGen AI | Smart Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">⚡ QuizGen AI</div>
+        <div class="nav-text">SMART LEARNING PLATFORM</div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tag">✦ YOUR PERSONAL QUIZ ASSISTANT</span>
+
+            <h1>Learn Smarter.<br>
+                <span>Test Better.</span>
+            </h1>
+
+            <p>
+                Create quizzes on any topic, challenge your knowledge
+                and discover how much you really know.
+            </p>
+
+            <div class="features">
+                <div class="feature">⚡ Quick Quiz</div>
+                <div class="feature">🎯 Instant Results</div>
+                <div class="feature">📚 Smart Learning</div>
+            </div>
+        </div>
+
+        <div class="quiz-card">
+            <h2>Create Your Quiz</h2>
+            <p class="card-description">
+                Customize your quiz and start learning.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="/generate" method="POST">
+
+                <label>Enter Your Topic</label>
+                <input type="text" name="topic"
+                       placeholder="Example: Python, HTML, AI"
+                       required>
+
+                <label>Choose Difficulty</label>
+                <select name="difficulty">
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+
+                <label>Number of Questions</label>
+                <select name="count">
+                    <option value="5">5 Questions</option>
+                    <option value="10">10 Questions</option>
+                    <option value="15">15 Questions</option>
+                </select>
+
+                <button type="submit">
+                    Generate My Quiz →
+                </button>
+
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>QuizGen AI © 2026 | Learn • Practice • Improve</p>
+    </footer>
+
+</body>
+</html>
